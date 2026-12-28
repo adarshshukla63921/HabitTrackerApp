@@ -19,6 +19,24 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    flavorDimensions += "environment"
+
+    productFlavors{
+        create("dev"){
+            dimension = "environment"
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+        }
+        create("stag"){
+            dimension = "environment"
+            applicationIdSuffix = ".stag"
+            versionNameSuffix = "-stag"
+        }
+        create("prod"){
+            dimension = "environment"
+        }
+    }
+
     buildTypes {
         release {
             optimization {
@@ -33,6 +51,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
